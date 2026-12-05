@@ -1,0 +1,22 @@
+{
+  "name": "agent-jobs-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MCP server (learning sample): support investigations and PR reviews as background Claude Code jobs, behind a LIVE switch (OFF = observe only).",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/stdio.mjs",
+    "http": "node src/http.mjs",
+    "switch": "node src/switch.mjs",
+    "test": "node --test --test-concurrency=1 \"test/*.test.mjs\""
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@modelcontextprotocol/node": "^2.1.2",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "zod": "^4.6.7"
+  }
+}

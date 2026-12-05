@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "agent-jobs": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["src/stdio.mjs"]
+    }
+  }
+}

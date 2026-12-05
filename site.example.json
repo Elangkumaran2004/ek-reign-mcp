@@ -1,0 +1,40 @@
+{
+  "_comment": "Example workspace settings with made-up values. Copy this file to config/site.json (git-ignored) and put your own values there. The tests run against this file.",
+  "slack": {
+    "hosts": ["example-team.slack.com", "example-team.enterprise.slack.com"],
+    "support_channel": "C0123ABCDEF",
+    "support_channel_name": "#support"
+  },
+  "github": {
+    "org": "example-org",
+    "repos": ["backend", "frontend"]
+  },
+  "ticket_prefix": "PROJ",
+  "skills": {
+    "support": "support-triage",
+    "review": "code-review"
+  },
+  "job_cwd": null,
+  "job_env": {},
+  "extra_deny": ["mcp__mysql-staging", "mcp__notes__notes_write"],
+  "freezes": [{ "from": "2026-12-21", "to": "2027-01-03" }],
+  "store_db": {
+    "server": "mysql-readonly",
+    "table": "stores",
+    "key": "code",
+    "deleted": "is_deleted",
+    "link_pattern": "admin\\.example\\.com/stores/(\\d{1,7})",
+    "search": ["domain", "checkout_url", "name"],
+    "list": ["code", "name", "domain", "checkout_url", "is_deleted", "status"],
+    "detail": ["code", "name", "domain", "is_deleted", "status", "sales_blocked", "payments_enabled", "payments_live_mode",
+      "payment_provider", "merchant_id", "vault_id"],
+    "masked": ["merchant_id", "vault_id"],
+    "hints": [
+      { "when": { "is_deleted": 1 }, "text": "This store row is DELETED; look for a live row with the same domain." },
+      { "when": { "sales_blocked": 1 }, "text": "sales_blocked = 1: sales are switched off on purpose (a risk shut-off), not a bug." },
+      { "when": { "payments_enabled": 1, "payments_live_mode": 0 }, "text": "Payments are on but in SANDBOX mode: a live store will see failed payments." },
+      { "when_set": ["payment_provider"], "text": "Payment provider: {payment_provider}." },
+      { "when_set": ["merchant_id"], "text": "A merchant account is linked (merchant_id: {merchant_id})." }
+    ]
+  }
+}
